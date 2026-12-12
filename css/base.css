@@ -1,0 +1,85 @@
+
+:root {
+  --bg:        #F4F0E6;
+  --bg-2:      #ECE6D8;
+  --surface:   #FFFCF5;
+  --surface-2: #F9F5EC;
+  --sunk:      #EFE9DC;
+  --line:      #E2DAC8;
+  --line-2:    #CCC1A8;
+  --ink:       #1B2423;
+  --ink-2:     #495553;
+  --ink-3:     #78837F;
+  --accent:      #2C5C62;
+  --accent-2:    #1E4348;
+  --accent-lip:  #18363A;
+  --accent-soft: #E3EFF0;
+  --jade:        #2F8570;
+  --jade-lip:    #1F5E4E;
+  --jade-soft:   #E1F3EE;
+  --gold:        #B87914;
+  --gold-lip:    #8A590B;
+  --gold-soft:   #FBF1DF;
+  --seal:        #B1352A;
+  --seal-soft:   #FAEAE7;
+  --r-sm: 11px;
+  --r:    16px;
+  --r-lg: 22px;
+  --sh-sm: 0 2px 6px rgba(28, 36, 35, 0.04);
+  --sh:    0 10px 28px -10px rgba(28, 36, 35, 0.09), 0 2px 6px rgba(28, 36, 35, 0.03);
+  --sh-lg: 0 24px 56px -16px rgba(28, 36, 35, 0.18), 0 4px 14px rgba(28, 36, 35, 0.06);
+  --sans: -apple-system, BlinkMacSystemFont, "Inter", "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  --serif: "Newsreader", "Source Serif 4", "Iowan Old Style", "Charter", "Palatino Linotype", Georgia, serif;
+  --mono: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+:root[data-theme="dark"] {
+  --bg:        #101618;
+  --bg-2:      #0B1012;
+  --surface:   #172125;
+  --surface-2: #1D292E;
+  --sunk:      #0D1315;
+  --line:      #27363C;
+  --line-2:    #364A52;
+  --ink:       #EDF2EE;
+  --ink-2:     #B2BEB9;
+  --ink-3:     #778681;
+  --accent:      #58ACB2;
+  --accent-2:    #6EC0C6;
+  --accent-lip:  #2D696E;
+  --accent-soft: rgba(88, 172, 178, 0.15);
+  --jade:        #4CB89E;
+  --jade-lip:    #266B5B;
+  --jade-soft:   rgba(76, 184, 158, 0.15);
+  --gold:        #E2A84B;
+  --gold-lip:    #8C621E;
+  --gold-soft:   rgba(226, 168, 75, 0.15);
+  --seal:        #E26D62;
+  --seal-soft:   rgba(226, 109, 98, 0.16);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 14.5px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.hidden { display: none !important; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+  background: var(--sunk);
+  padding: 2px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+}
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(5px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}

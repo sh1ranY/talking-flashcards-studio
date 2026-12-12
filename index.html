@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="data:,">
+<title>Talking Flashcards · Teacher Studio</title>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/studio.css">
+</head>
+<body>
+<header><div class="bar">
+<button data-page="home" class="brand" aria-label="Talking Flashcards home"><svg viewBox="0 0 42 42" aria-hidden="true"><rect x="2" y="6" width="27" height="31" rx="6" fill="#e3a459" transform="rotate(-12 15 21)"/><rect x="7" y="5" width="28" height="32" rx="6" fill="#7bc9ae"/><rect x="12" y="6" width="28" height="32" rx="6" fill="#086258" transform="rotate(8 26 22)"/><path d="M22 15 33 22 22 29Z" fill="#fff"/></svg>Talking Flashcards</button>
+<nav aria-label="Teacher studio">
+<button data-page="home">Start</button>
+<button data-page="review" id="nav-review" hidden>Review</button>
+<button data-page="help">Guide</button>
+</nav>
+<div class="actions end"><span class="tag">Local mode</span>
+<button id="theme" class="plain iconbutton" aria-label="Switch colour theme"><span data-icon="moon"></span></button></div>
+</div></header>
+<noscript>This studio needs JavaScript. Open this page in a browser with scripts enabled.</noscript>
+<main id="home" class="page landing">
+<div class="intro">
+<div class="tag">Teacher studio</div>
+<h1>Turn a lecture into revision clips</h1>
+<p>Pick out the main topics, check the timings and give students a link to each moment.</p>
+</div>
+<div class="startgrid">
+<section class="panel import">
+<div class="line"><h2>Your recording</h2><button class="link" id="open-draft"><span data-icon="folder"></span> Open draft</button></div>
+<input type="file" id="draft-input" accept=".json" hidden>
+<label for="source">Recording link <span>Optional for a text-only set</span></label>
+<div class="linkinput"><span data-icon="link"></span><input id="source" autocomplete="off" spellcheck="false" placeholder="Paste a Panopto or YouTube link"></div>
+<div id="source-note" class="note" aria-live="polite"></div>
+<div class="line"><label for="file">Timed captions</label><button id="paste" class="link">Paste captions</button></div>
+<input type="file" id="file" accept=".srt,.vtt,.txt" hidden>
+<button id="drop" class="drop"><span class="dropicon" data-icon="upload"></span><strong>Drop your file here or <u>browse</u></strong><small>SRT or VTT · Clips are created on this device</small></button>
+<div id="text-entry" hidden><textarea id="pasted" aria-label="Timed caption text" placeholder="Paste SRT, WebVTT or lines starting with mm:ss" rows="4"></textarea><button class="btn primary" id="use-text">Create clips</button></div>
+<div class="error" id="import-error" role="alert"></div>
+<div class="hint"><span data-icon="help"></span><button class="link" data-page="help">Where do I find captions?</button><button class="link end" id="batch">Multiple lectures</button></div>
+</section>
+<section class="demo">
+<div class="tag">Try an example</div>
+<h2>Why waves sound different</h2>
+<p>Sound design &nbsp;·&nbsp; Original text lesson</p>
+<div id="signal" aria-hidden="true"></div>
+<div class="demobottom"><p>Explore four short explanations. Spot the reminder, trim a caption and build a reading deck.</p>
+<button id="demo" class="btn light">Try the sample lecture <span data-icon="arrow"></span></button></div>
+</section></div>
+<section id="recent" hidden></section>
+<div class="footnote"><span data-icon="lock"></span><span>Captions stay in this tab unless you save a draft, export a set. Use recordings you have permission to process.</span></div>
+</main>
+<main id="review" class="page" hidden>
+<section class="topline" id="review-top"></section>
+<div id="timeline" role="group" aria-label="Lecture timeline. Select a segment to review it."></div>
+<div id="workgrid">
+<aside class="panel" id="sidebar">
+<div id="listhead"></div>
+<div class="search"><span data-icon="search"></span><input id="search" type="search" placeholder="Find a topic or phrase" aria-label="Search topics and captions"></div>
+<div id="filters"></div>
+<div id="cliplist"></div>
+</aside>
+<section id="stage" class="panel" aria-label="Clip details"></section>
+</div></main>
+
+<main class="page prose" id="help" hidden>
+<div class="intro"><div class="tag">Quick guide</div><h1>From recording to revision</h1><p>Start with a sample, then repeat the same steps with your own lecture.</p></div>
+<div class="panel guide">
+<section><h2>1 &nbsp; Try the sample</h2>
+<p>Choose <b>Try the sample lecture</b>. The studio analyses the captions locally, suggests topics and sets aside likely announcements. Open a topic to compare the first and last words with the indicated times.</p>
+<button class="btn primary" id="guide-demo">Try the sample lecture <span data-icon="arrow"></span></button></section>
+<section><h2>2 &nbsp; Bring your own recording</h2>
+<p><b>Panopto</b> · Copy a viewer link from a cloud.panopto.eu or cloud.panopto.com tenant. Use the recording’s caption download options or ask the owner for a timed file. Check that the language and timing match before importing.</p>
+<p><b>YouTube</b> · Paste the watch or share link. For a recording you manage, obtain a timed subtitle file from YouTube Studio. A link alone cannot supply captions to this offline tool.</p>
+<p><b>Drop in the matching .srt or .vtt</b> or choose <b>Paste captions</b>. For several lectures choose <b>Multiple lectures</b>, enter one link per line and pair each entry with its own caption file. Each recording has its own approval list. The studio also accepts a timestamp at the start of each line. For text without end times, verify the last boundary. Without a link the result is a reading set. Add the right link later under <b>Lecture settings</b>. Use the full recording, with captions timed from its beginning.</p></section>
+<section><h2>3 &nbsp; Check the result</h2>
+<p>Select a segment on the timeline to inspect it. Amber marks <b>Set aside</b>, which can include reminders, recaps or background examples. <b>10-minute set</b> suggests a shorter selection, leaving other topics under Hidden. Restore anything worth keeping. A title is a suggestion. <b>Edit clip</b> lets you change the title, study prompt or times. Changes return a clip to review. Approve one clip, hide it, or use <b>Approve remaining</b> after reviewing the list. Hidden and set-aside material stays out.</p>
+<p>Use <b>Save draft</b> before closing this tab. A draft contains all captions, including hidden passages. Keep it private. Use <b>Open draft</b> on Start to resume, or remove the set from this tab on Start.</p></section>
+<section><h2>4 &nbsp; Give students the approved clips</h2>
+<p>Choose <b>Student view</b> to inspect the actual output. <b>Download HTML</b> saves a searchable page. <b>Print / PDF</b> opens the browser’s print dialogue. Choose Save as PDF for a handout with links and QR codes where a recording exists. Check access in a student account before sharing through an approved course channel.</p>
+<p>When opened as a file, links and QR codes jump to the original recording. Students stop at the printed end time and can still access the rest of that recording if permitted. On a web server the optional embedded player can request a stop. Login, cookie and embedding restrictions still apply. Nothing is published automatically.</p></section>
+<section><h2>Reading practice</h2>
+<p>Choose <b>Study notes</b> to revisit the opening, middle and ending of a clip. <b>Quick check</b> asks students to recall a missing word. Both use the original captions. Review the suggestions before selecting the checkbox to include them in the downloaded HTML.</p>
+<p>The example uses original captions and deliberate pauses. You can also <a download href="examples/sound.srt">save the sample SRT</a> and import it as a new set.</p></section>
+</div></main>
+<dialog id="modal" aria-labelledby="dialog-heading"></dialog>
+<div role="status" id="toast" hidden></div>
+<script src="js/sample.js"></script>
+<script src="js/slicer-engine.js"></script>
+<script src="js/qr.js"></script>
+<script src="js/player.js"></script>
+<script src="js/student.js"></script>
+<script src="js/lecture.js"></script>
+<script src="js/studio-app.js"></script>
+</body></html>
