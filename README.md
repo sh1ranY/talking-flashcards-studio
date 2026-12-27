@@ -1,3 +1,5 @@
+![Talking Flashcards: timed captions into teacher-reviewed cards](assets/cover.jpg)
+
 # Talking Flashcards · Teacher Studio
 
 Turn a timed transcript into a revision deck. Teachers can inspect the start and end of every suggested clip, correct the wording and choose exactly what reaches students. The editor runs in a browser with no account, build step or model service.
